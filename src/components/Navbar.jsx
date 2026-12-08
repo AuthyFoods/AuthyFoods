@@ -44,7 +44,7 @@ export default function Navbar() {
             href={whatsappLink(messages.order)}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full border-2 border-brand-700 px-5 py-2 text-sm font-semibold text-brand-800 transition hover:bg-brand-700 hover:text-white sm:inline-flex"
+            className="shine hidden items-center gap-2 rounded-full bg-gradient-to-r from-brand-700 to-brand-600 px-6 py-2.5 text-sm font-extrabold text-white shadow-soft transition hover:brightness-110 sm:inline-flex"
           >
             <ShoppingBag className="h-4 w-4" /> Order Now
           </a>

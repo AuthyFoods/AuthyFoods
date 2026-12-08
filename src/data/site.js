@@ -9,7 +9,32 @@ export const site = {
   instagramUrl: "https://www.instagram.com/authyfoods",
   swiggyUrl: "https://www.swiggy.com/direct/brand/754879?source=swiggy-direct&subSource=generic",
   zomatoUrl: "https://zoma.to/r/22523036",
+  // Live website address, e.g. "https://example.com". Fill in once the domain is final (used for SEO).
+  url: "",
+  // Same as on the Zomato listing. Search engines compare these, so keep them identical everywhere.
+  address: {
+    street: "43, 1st Floor, Laasya Lakeview Layout, Basapura Main Road",
+    area: "Pragathi Nagar",
+    city: "Bangalore",
+    state: "Karnataka",
+  },
+  // Localities around the kitchen, targeted for local search. Remove any the business does not deliver to.
+  nearbyAreas: [
+    "Electronic City",
+    "Basapura",
+    "Hosa Road",
+    "Parappana Agrahara",
+    "Konappana Agrahara",
+    "Doddathoguru",
+    "Singasandra",
+    "Kudlu Gate",
+    "Begur",
+  ],
 };
+
+const { street, area, city } = site.address;
+export const fullAddress = `${street}, ${area}, ${city}`;
+export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name}, ${fullAddress}`)}`;
 
 export const navLinks = [
   { label: "Home", href: "#home" },

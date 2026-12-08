@@ -34,6 +34,10 @@ export default function About() {
             and treats made from pure superfoods. Our goal is to make healthy eating simple, tasty, and a part of
             your everyday lifestyle.
           </p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+            Based in Pragathi Nagar, Bangalore, we make oat meals, smoothie bowls, salads, detox juices and sugar free
+            high protein laddus. Order on WhatsApp, Swiggy or Zomato.
+          </p>
           <ul className="mt-8 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-4 md:justify-start">
             {badges.map(({ icon: Icon, label }, i) => (
               <li

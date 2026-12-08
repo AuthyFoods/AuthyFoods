@@ -1,8 +1,8 @@
-import { Mail, Phone, ArrowUpRight, ArrowUp, ChevronRight } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowUpRight, ArrowUp, ChevronRight } from "lucide-react";
 import Logo from "./ui/Logo";
 import { InstagramIcon, SwiggyMark, ZomatoMark } from "./ui/BrandIcons";
 import { WhatsAppIcon } from "./ui/WhatsApp";
-import { navLinks, site, whatsappLink, messages } from "@/data/site";
+import { navLinks, site, whatsappLink, messages, fullAddress, mapsUrl } from "@/data/site";
 
 const tags = ["Healthy", "Sugar Free", "Pure Superfood"];
 
@@ -11,6 +11,7 @@ const contacts = [
   { label: "Email", value: site.email, href: `mailto:${site.email}`, icon: Mail, color: "bg-[#0078d4]" },
   { label: "Phone", value: `+91 ${site.phone}`, href: `tel:+91${site.phone}`, icon: Phone, color: "bg-[#25d366]" },
   { label: "Instagram", value: `@${site.instagram}`, href: site.instagramUrl, icon: InstagramIcon, external: true, color: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_5%,#fd5949_45%,#d6249f_62%,#285aeb_92%)]" },
+  { label: "Address", value: fullAddress, href: mapsUrl, icon: MapPin, external: true, color: "bg-[#ea4335]" },
 ];
 
 const apps = [
@@ -123,6 +124,12 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      <p className="relative mx-auto max-w-[1360px] px-6 pb-6 text-center text-xs leading-relaxed text-brand-100/70 lg:px-8">
+        <span className="font-bold text-white">Healthy food near you:</span>{" "}
+        {[site.address.area, ...site.nearbyAreas].join(" · ")}, {site.address.city}. Message us to check delivery to
+        your area.
+      </p>
 
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-[1360px] flex-col items-center justify-between gap-3 px-6 py-5 text-xs text-brand-100/70 sm:flex-row lg:px-8">

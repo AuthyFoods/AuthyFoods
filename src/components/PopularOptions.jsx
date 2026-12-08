@@ -42,9 +42,12 @@ export default function PopularOptions() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Order ${it.name} on WhatsApp`}
-              className="relative z-10 mx-3 mb-3 flex items-center justify-center gap-2 rounded-full bg-brand-50 py-2.5 text-sm font-bold text-brand-800 transition hover:bg-[#25d366] hover:text-white"
+              className="shine group/btn relative z-10 mb-4 inline-flex items-center gap-4 self-center whitespace-nowrap rounded-full bg-gradient-to-r from-brand-700 to-brand-600 py-1.5 pl-7 pr-1.5 text-sm font-extrabold text-white shadow-soft transition hover:brightness-110"
             >
-              <WhatsAppIcon className="h-5 w-5" /> Order
+              Order
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-brand-800 transition group-hover/btn:translate-x-1">
+                <WhatsAppIcon className="h-5 w-5" />
+              </span>
             </a>
           </article>
         ))}

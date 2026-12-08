@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+/* Green theme (from UI 2) */
+@theme {
+  --color-brand-950: #15290c;
+  --color-brand-900: #1f3b12;
+  --color-brand-800: #2b5118;
+  --color-brand-700: #386a1f;
+  --color-brand-600: #4a8a27;
+  --color-brand-500: #5fa332;
+  --color-brand-400: #84bd57;
+  --color-brand-200: #cfe4b8;
+  --color-brand-100: #e5f0d6;
+  --color-brand-50: #f2f8ea;
+
+  --color-cream: #fbfaf4;
+  --color-peach: #fbf0e3;
+  --color-ink: #1d2318;
+  --color-muted: #475040;
+
+  --color-swiggy: #fc8019;
+  --color-zomato: #e23744;
+
+  --shadow-soft: 0 10px 30px -12px rgb(31 59 18 / 0.18);
+  --shadow-card: 0 4px 20px -6px rgb(31 59 18 / 0.14);
+
+  /* Site-wide text scale (about 10% larger than Tailwind's default). Change sizes here. */
+  --text-xs: 0.84rem;
+  --text-sm: 0.975rem;
+  --text-base: 1.1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.65rem;
+  --text-3xl: 2.05rem;
+  --text-4xl: 2.45rem;
+  --text-5xl: 3.25rem;
+  --text-6xl: 4.1rem;
+
+  /* Nunito looks thin at default weights, so every step is one notch heavier */
+  --font-weight-normal: 600;
+  --font-weight-medium: 700;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 800;
+  --font-weight-extrabold: 900;
+}
+
+/* Logo-style rounded font (Nunito, loaded in layout.jsx) for the whole site */
+@theme inline {
+  --font-sans: var(--font-logo), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-logo), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+/* ── Green scrollbar (Chrome, Edge, Safari) ── */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-brand-50);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-brand-500), var(--color-brand-800));
+  border: 3px solid var(--color-brand-50);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-900);
+}
+
+/* Firefox has no ::-webkit-scrollbar (setting these for all would override the styles above) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--color-brand-600) var(--color-brand-50);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ── Hero 3D parallax: --px / --py are set by ui/ParallaxSection.jsx ── */
+
+/* moves with the mouse; set --depth per element (negative = opposite direction) */
+.parallax {
+  translate: calc(var(--px, 0) * var(--depth, 0px)) calc(var(--py, 0) * var(--depth, 0px));
+}
+
+.tilt-3d {
+  transform: perspective(900px) rotateX(calc(var(--py, 0) * -9deg)) rotateY(calc(var(--px, 0) * 13deg));
+}
+
+/* ── entrance animations; set --delay per element ── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes bowl-in {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(0.88);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.anim-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s) both;
+}
+
+.anim-pop {
+  animation: pop 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) var(--delay, 0s) both;
+}
+
+.anim-bowl {
+  animation: bowl-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0s) both;
+}
+
+.anim-draw {
+  stroke-dasharray: 1;
+  animation: draw 0.9s ease-out var(--delay, 0s) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float,
+  .anim-rise,
+  .anim-pop,
+  .anim-bowl,
+  .anim-draw {
+    animation: none;
+  }
+}
+
+/* Tailwind builds its utility classes from the files under src/ */
+
+/* ── Extra effects ── */
+
+/* endless ribbon (ui/Marquee.jsx) */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+/* light sweeping across the highlighted words */
+@keyframes shimmer {
+  to {
+    background-position: -200% center;
+  }
+}
+
+.text-shimmer {
+  background-image: linear-gradient(100deg, var(--color-brand-600) 35%, #a5d96f 50%, var(--color-brand-600) 65%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* shine that passes over a button on hover */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  translate: -120% 0;
+  pointer-events: none;
+}
+
+.shine:hover::after {
+  translate: 120% 0;
+  transition: translate 0.7s ease;
+}
+
+/* glare that follows the mouse on tilting cards (ui/TiltCards.jsx) */
+[data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.45), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  [data-tilt]:hover::after {
+    opacity: 1;
+  }
+}
+
+/* reading progress bar at the very top (browsers with scroll-driven animations) */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes grow {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  .scroll-progress {
+    display: block;
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .text-shimmer {
+    animation: none;
+  }
+  .shine::after {
+    display: none;
+  }
+}
+
+/* ── effects tied to the scroll position (browsers that support view timelines) ── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* grows into place while entering the screen */
+    @keyframes scroll-zoom {
+      from {
+        scale: 0.65;
+        translate: 0 60px;
+      }
+    }
+    .scroll-zoom {
+      animation: scroll-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    /* photo slowly zooms out as the page moves */
+    @keyframes scroll-grow {
+      from {
+        scale: 1.3;
+      }
+      to {
+        scale: 1;
+      }
+    }
+    .scroll-grow {
+      animation: scroll-grow linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    /* food turns a little while scrolling past */
+    @keyframes scroll-spin {
+      from {
+        rotate: -9deg;
+      }
+      to {
+        rotate: 9deg;
+      }
+    }
+    .scroll-spin {
+      animation: scroll-spin linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}

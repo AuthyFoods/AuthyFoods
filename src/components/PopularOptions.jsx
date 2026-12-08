@@ -1,0 +1,54 @@
+import SmartImage from "./ui/SmartImage";
+import SectionTitle from "./ui/SectionTitle";
+import { images } from "@/data/images";
+import { WhatsAppIcon } from "./ui/WhatsApp";
+import { whatsappLink, messages } from "@/data/site";
+
+const items = [
+  { name: "Exotic Fruits & Berries Oat Meal", image: images.popularOatMeal },
+  { name: "Smoothie", image: images.popularSmoothie },
+  { name: "Beans & Avocado Salad", image: images.popularSalad },
+  { name: "15 Mix Nuts & Seeds Bar", image: images.popularBar },
+];
+
+export default function PopularOptions() {
+  return (
+    <section id="popular" className="scroll-mt-20 px-4 pt-14 sm:pt-20 sm:px-6 lg:px-8">
+      <SectionTitle before="Our" highlight="Popular" after="Options" />
+
+      <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-auto sm:mt-12 sm:grid sm:max-w-[1360px] sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:py-0 lg:grid-cols-4">
+        {items.map((it, i) => (
+          <article
+            data-reveal="flip"
+            data-tilt
+            data-delay={i * 130}
+            key={it.name}
+            className="group relative flex w-[72%] shrink-0 snap-start flex-col overflow-clip sm:w-auto rounded-3xl border border-brand-100 bg-white shadow-card transition duration-300 hover:-translate-y-2 hover:shadow-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          >
+            <div className="relative m-2 aspect-square overflow-clip rounded-2xl bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#f2f8ea_55%,#e5f0d6_100%)] sm:m-3">
+              <div className={`scroll-spin absolute ${it.image.cutout ? "inset-3 sm:inset-5" : "inset-0"}`}>
+                <SmartImage
+                  image={it.image}
+                  sizes="(max-width: 1024px) 50vw, 300px"
+                  className="transition-transform duration-500 group-hover:scale-110"
+                />
+              </div>
+            </div>
+            <h3 className="flex flex-1 items-center justify-center px-3 pb-3 pt-2 text-center font-heading text-base font-extrabold leading-snug text-ink lg:text-lg">
+              {it.name}
+            </h3>
+            <a
+              href={whatsappLink(messages.item(it.name))}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Order ${it.name} on WhatsApp`}
+              className="relative z-10 mx-3 mb-3 flex items-center justify-center gap-2 rounded-full bg-brand-50 py-2.5 text-sm font-bold text-brand-800 transition hover:bg-[#25d366] hover:text-white"
+            >
+              <WhatsAppIcon className="h-5 w-5" /> Order
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -105,10 +105,10 @@ export default function MenuDaily() {
                     {section.label}
                     <span aria-hidden="true" className="h-px flex-1 bg-brand-200" />
                   </h4>
-                  <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                  <ul className="mt-5 flex flex-wrap justify-center gap-3 sm:gap-5">
                     {section.items.map((name) => (
-                      <li key={name}>
-                        <div className="group/item flex h-full flex-col rounded-3xl bg-white p-2 shadow-card ring-1 ring-brand-100 transition duration-300 hover:-translate-y-1.5 hover:shadow-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                      <li key={name} className="flex w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.625rem)] md:w-[calc(33.333%-0.834rem)] lg:w-[calc(25%-0.938rem)] xl:w-[calc(20%-1rem)]">
+                        <div className="group/item flex w-full flex-col rounded-3xl bg-white p-2 shadow-card ring-1 ring-brand-100 transition duration-300 hover:-translate-y-1.5 hover:shadow-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                           <button
                             type="button"
                             onClick={() => setLightbox(visible.findIndex((v) => v.name === name))}

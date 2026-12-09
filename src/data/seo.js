@@ -5,7 +5,7 @@ import { dailyMeals, gifting } from "./menu";
 export const seo = {
   title: "Authy Foods | Healthy Sugar Free Food near Electronic City, Bangalore",
   description:
-    "Sugar free superfood meals in Pragathi Nagar near Electronic City, Bangalore: oatmeals, smoothie bowls, salads, laddus. Delivery within 15-20 km.",
+    "Sugar free superfood meals in Pragathi Nagar near Electronic City, Bangalore: oatmeals, smoothie bowls, salads, laddus. Delivery within 10 km.",
   keywords: [
     "Authy Foods",
     "healthy food in Pragathi Nagar",
@@ -60,7 +60,7 @@ export const businessJsonLd = {
       name: `${area}, ${site.address.city}`,
     })),
   ],
-  // we deliver within about 15-20 km of the kitchen
+  // we deliver within about 10 km of the kitchen
   knowsAbout: ["sugar free food", "superfood meals", "nuts and seeds laddu", "healthy gifting"],
   hasMap: mapsUrl,
   servesCuisine: ["Healthy Food", "Salad"],

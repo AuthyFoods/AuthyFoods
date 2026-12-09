@@ -12,7 +12,7 @@ const contacts = [
   { label: "Email", value: site.email, href: `mailto:${site.email}`, icon: Mail, color: "bg-[#0078d4]" },
   { label: "Phone", value: `+91 ${site.phone}`, href: `tel:+91${site.phone}`, icon: Phone, color: "bg-[#25d366]" },
   { label: "Instagram", value: `@${site.instagram}`, href: site.instagramUrl, icon: InstagramIcon, external: true, color: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_5%,#fd5949_45%,#d6249f_62%,#285aeb_92%)]" },
-  { label: "Address", value: fullAddress, href: mapsUrl, icon: MapPin, external: true, color: "bg-[#ea4335]", note: "We deliver within 15-20 km" },
+  { label: "Address", value: fullAddress, href: mapsUrl, icon: MapPin, external: true, color: "bg-[#ea4335]", note: "We deliver within 10 km" },
 ];
 
 const apps = [
@@ -134,7 +134,7 @@ export default function Footer() {
 
       <p className="relative mx-auto max-w-[1360px] px-6 pb-6 text-center text-xs leading-relaxed text-brand-100/70 lg:px-8">
         <span className="font-bold text-white">Healthy food near you:</span>{" "}
-        {[site.address.area, ...site.nearbyAreas].join(" · ")}, {site.address.city}. We deliver within 15-20 km, message us to
+        {[site.address.area, ...site.nearbyAreas].join(" · ")}, {site.address.city}. We deliver within 10 km, message us to
         check delivery to your area.
       </p>
 

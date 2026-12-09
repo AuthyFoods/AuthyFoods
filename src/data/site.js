@@ -12,7 +12,7 @@ export const site = {
   // Live website address (no trailing slash). Used for canonical links, sitemap, robots and structured data.
   url: "https://www.authyfoods.shop",
   // Delivery distance from the kitchen
-  deliveryRadius: "15-20 km",
+  deliveryRadius: "10 km",
   // Same as on the Zomato listing. Search engines compare these, so keep them identical everywhere.
   address: {
     street: "43, 1st Floor, Laasya Lakeview Layout, Basapura Main Road",

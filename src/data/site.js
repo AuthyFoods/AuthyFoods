@@ -10,7 +10,7 @@ export const site = {
   swiggyUrl: "https://www.swiggy.com/direct/brand/754879?source=swiggy-direct&subSource=generic",
   zomatoUrl: "https://zoma.to/r/22523036",
   // Live website address (no trailing slash). Used for canonical links, sitemap, robots and structured data.
-  url: "https://authyfoods.shop",
+  url: "https://www.authyfoods.shop",
   // Delivery distance from the kitchen
   deliveryRadius: "15-20 km",
   // Same as on the Zomato listing. Search engines compare these, so keep them identical everywhere.

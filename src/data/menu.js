@@ -99,14 +99,17 @@ export const gifting = {
   items: [
     { name: "Chocolate Coated Protein Bar", image: images.popularBar },
     { name: "15 Nuts & Seeds Mix Laddu", image: images.whyChoose },
-    { name: "Nuts & Seeds Laddu", image: images.heroLaddu },
+    { name: "Chocolate Coated Nuts & Seeds Laddu", image: { src: "/images/gift-choco-laddu.webp", alt: "Chocolate coated nuts and seeds laddus", original: true } },
+    { name: "Chocolate Coated Berries", image: { src: "/images/gift-choco-berries-2.webp", alt: "Gift box of chocolate coated strawberries and berries", original: true } },
   ],
 };
 
 // photos of each item, named after it: small one for the cards, large one for the full-size view
 const slug = (name) => name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-export const itemImage = (name) => ({ src: `/images/menu/${slug(name)}.webp`, alt: name, original: true });
-export const itemImageLarge = (name) => ({ src: `/images/menu-lg/${slug(name)}.webp`, alt: name, original: true });
+// a few photos were swapped for new ones: a new file name makes browsers load the new picture, not the cached old one
+const file = (name) => ({ "Mixberry Smoothie": "mixberry-smoothie-jar" })[name] ?? slug(name);
+export const itemImage = (name) => ({ src: `/images/menu/${file(name)}.webp`, alt: name, original: true });
+export const itemImageLarge = (name) => ({ src: `/images/menu-lg/${file(name)}.webp`, alt: name, original: true });
 
 // every item name, used for search engine data
 export const allDailyItems = dailyMeals.groups.flatMap((g) => g.sections.flatMap((s) => s.items));

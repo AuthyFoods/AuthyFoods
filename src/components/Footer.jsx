@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, ArrowUpRight, ArrowUp, ChevronRight } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowUpRight, ArrowUp, ChevronRight, Truck } from "lucide-react";
 import Logo from "./ui/Logo";
 import { InstagramIcon, SwiggyMark, ZomatoMark } from "./ui/BrandIcons";
 import { WhatsAppIcon } from "./ui/WhatsApp";
@@ -12,7 +12,7 @@ const contacts = [
   { label: "Email", value: site.email, href: `mailto:${site.email}`, icon: Mail, color: "bg-[#0078d4]" },
   { label: "Phone", value: `+91 ${site.phone}`, href: `tel:+91${site.phone}`, icon: Phone, color: "bg-[#25d366]" },
   { label: "Instagram", value: `@${site.instagram}`, href: site.instagramUrl, icon: InstagramIcon, external: true, color: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_5%,#fd5949_45%,#d6249f_62%,#285aeb_92%)]" },
-  { label: "Address", value: fullAddress, href: mapsUrl, icon: MapPin, external: true, color: "bg-[#ea4335]" },
+  { label: "Address", value: fullAddress, href: mapsUrl, icon: MapPin, external: true, color: "bg-[#ea4335]", note: "We deliver within 15-20 km" },
 ];
 
 const apps = [
@@ -73,7 +73,7 @@ export default function Footer() {
         <div data-reveal="up" data-delay="240" className="order-last col-span-2 sm:order-none sm:col-span-1">
           <Heading>Get in Touch</Heading>
           <ul className="mt-5 space-y-4">
-            {contacts.map(({ label, value, href, icon: Icon, external, color }) => (
+            {contacts.map(({ label, value, href, icon: Icon, external, color, note }) => (
               <li key={label}>
                 <a
                   href={href}
@@ -88,6 +88,12 @@ export default function Footer() {
                   <span className="min-w-0">
                     <span className="block text-xs text-brand-100/60">{label}</span>
                     <span className="block text-sm font-bold text-white [overflow-wrap:anywhere]">{value}</span>
+                    {note && (
+                      <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-brand-400/25 px-3 py-1 text-xs font-extrabold text-white ring-1 ring-brand-300/60">
+                        <Truck className="h-3.5 w-3.5 text-brand-200" aria-hidden="true" />
+                        {note}
+                      </span>
+                    )}
                   </span>
                 </a>
               </li>
@@ -128,8 +134,8 @@ export default function Footer() {
 
       <p className="relative mx-auto max-w-[1360px] px-6 pb-6 text-center text-xs leading-relaxed text-brand-100/70 lg:px-8">
         <span className="font-bold text-white">Healthy food near you:</span>{" "}
-        {[site.address.area, ...site.nearbyAreas].join(" · ")}, {site.address.city}. Message us to check delivery to
-        your area.
+        {[site.address.area, ...site.nearbyAreas].join(" · ")}, {site.address.city}. We deliver within 15-20 km, message us to
+        check delivery to your area.
       </p>
 
       <div className="relative border-t border-white/10">

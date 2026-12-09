@@ -1,11 +1,11 @@
-import { site } from "./site";
+import { site, mapsUrl } from "./site";
 import { dailyMeals, gifting } from "./menu";
 
 // Search engine text. The location and product words here help local searches find the site.
 export const seo = {
   title: "Authy Foods | Healthy Sugar Free Food near Electronic City, Bangalore",
   description:
-    "Sugar free superfood meals in Pragathi Nagar near Electronic City, Bangalore: oatmeals, smoothie bowls, salads, soups, nuts and seeds laddus. Order online.",
+    "Sugar free superfood meals in Pragathi Nagar near Electronic City, Bangalore: oatmeals, smoothie bowls, salads, laddus. Delivery within 15-20 km.",
   keywords: [
     "Authy Foods",
     "healthy food in Pragathi Nagar",
@@ -22,6 +22,9 @@ export const seo = {
     "juice shots and hot soups",
     "healthy meal subscription Bangalore",
     "healthy sweet gifting Bangalore",
+    "chocolate coated berries Bangalore",
+    "healthy food delivery near Electronic City",
+    "authyfoods.shop",
     "Basapura Main Road",
     ...site.nearbyAreas.map((area) => `healthy food in ${area}`),
   ],
@@ -50,10 +53,16 @@ export const businessJsonLd = {
     addressRegion: site.address.state,
     addressCountry: "IN",
   },
-  areaServed: [site.address.area, ...site.nearbyAreas].map((area) => ({
-    "@type": "Place",
-    name: `${area}, ${site.address.city}`,
-  })),
+  areaServed: [
+    { "@type": "City", name: site.address.city },
+    ...[site.address.area, ...site.nearbyAreas].map((area) => ({
+      "@type": "Place",
+      name: `${area}, ${site.address.city}`,
+    })),
+  ],
+  // we deliver within about 15-20 km of the kitchen
+  knowsAbout: ["sugar free food", "superfood meals", "nuts and seeds laddu", "healthy gifting"],
+  hasMap: mapsUrl,
   servesCuisine: ["Healthy Food", "Salad"],
   sameAs: [site.instagramUrl, site.zomatoUrl, site.swiggyUrl],
   hasMenu: {

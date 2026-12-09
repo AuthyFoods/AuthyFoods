@@ -17,14 +17,14 @@ export default function MenuGifting() {
       <div className="mx-auto max-w-[1360px] rounded-[32px] border border-[#f0dcc2] bg-gradient-to-br from-peach to-[#f8e6cf] px-4 py-10 shadow-card sm:px-10 sm:py-14">
         <MenuHeading icon={Gift} before="Healthy Sweet" highlight="Gifting" text={gifting.text} />
 
-        <div className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-10 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {gifting.items.map((it, i) => (
             <article
               key={it.name}
               data-reveal="flip"
               data-tilt
               data-delay={i * 130}
-              className="group relative flex flex-col overflow-clip rounded-3xl border border-white bg-white shadow-card transition duration-300 hover:-translate-y-2 hover:shadow-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:last:col-span-2 lg:last:col-span-1"
+              className="group relative flex flex-col overflow-clip rounded-3xl border border-white bg-white shadow-card transition duration-300 hover:-translate-y-2 hover:shadow-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <button
                 type="button"

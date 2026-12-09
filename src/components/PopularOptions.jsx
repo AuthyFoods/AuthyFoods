@@ -8,7 +8,7 @@ import { whatsappLink, messages } from "@/data/site";
 
 const items = [
   { name: "Mixberry Oatmeal", image: { src: "/images/menu/mixberry-oatmeal.webp", alt: "Mixberry oatmeal bowl", original: true } },
-  { name: "Mixberry Smoothie", image: { src: "/images/menu/mixberry-smoothie.webp", alt: "Mixberry smoothie", original: true } },
+  { name: "Mixberry Smoothie", image: { src: "/images/menu/mixberry-smoothie-jar.webp", alt: "Mixberry smoothie", original: true } },
   { name: "Avocado Salad", image: { src: "/images/menu/avocado-salad.webp", alt: "Avocado salad", original: true } },
   { name: "Chocolate Coated Protein Bar", image: images.popularBar },
 ];

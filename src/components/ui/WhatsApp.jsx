@@ -1,4 +1,5 @@
-import { whatsappLink, messages } from "@/data/site";
+import { whatsappLink, messages, site } from "@/data/site";
+import { InstagramIcon } from "./BrandIcons";
 
 // speech bubble with a handset
 export function WhatsAppIcon({ className = "h-5 w-5" }) {
@@ -18,18 +19,29 @@ export function WhatsAppIcon({ className = "h-5 w-5" }) {
   );
 }
 
-// round button that stays in the bottom corner of every screen
+// round buttons that stay in the bottom corner of every screen: WhatsApp above, Instagram below
 export function WhatsAppFloat() {
   return (
-    <a
-      href={whatsappLink(messages.order)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-[0_12px_30px_-8px_rgb(37_211_102/0.8)] transition hover:scale-110"
-    >
-      <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-[#25d366]/40 motion-reduce:hidden" />
-      <WhatsAppIcon className="relative h-8 w-8" />
-    </a>
+    <>
+      <a
+        href={site.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Follow us on Instagram"
+        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_107%,#fdf497_5%,#fd5949_45%,#d6249f_62%,#285aeb_92%)] text-white shadow-[0_12px_30px_-8px_rgb(214_36_159/0.7)] transition hover:scale-110"
+      >
+        <InstagramIcon className="h-7 w-7" />
+      </a>
+      <a
+        href={whatsappLink(messages.order)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+        className="fixed bottom-[5.25rem] right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-[0_12px_30px_-8px_rgb(37_211_102/0.8)] transition hover:scale-110"
+      >
+        <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-[#25d366]/40 motion-reduce:hidden" />
+        <WhatsAppIcon className="relative h-8 w-8" />
+      </a>
+    </>
   );
 }

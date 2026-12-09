@@ -10,6 +10,11 @@ export const metadata = {
   title: seo.title,
   description: seo.description,
   keywords: seo.keywords,
+  applicationName: site.name,
+  category: "food",
+  authors: [{ name: site.name, url: site.url }],
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
   ...(site.url ? { metadataBase: new URL(site.url) } : {}),
   openGraph: {
     title: seo.title,
@@ -17,6 +22,7 @@ export const metadata = {
     siteName: site.name,
     locale: "en_IN",
     type: "website",
+    url: "/",
   },
 };
 

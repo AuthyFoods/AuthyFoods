@@ -18,7 +18,7 @@ export const metadata = {
   title,
   description,
   ...(site.url ? { alternates: { canonical: "/menu" } } : {}),
-  openGraph: { title, description, siteName: site.name, locale: "en_IN", type: "website" },
+  openGraph: { title, description, siteName: site.name, locale: "en_IN", type: "website", url: "/menu", images: ["/opengraph-image.png"] },
 };
 
 export default function MenuPage() {

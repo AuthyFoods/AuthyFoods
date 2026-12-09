@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { X, Home, UtensilsCrossed, CalendarCheck, Info, Phone, Mail, ChevronRight } from "lucide-react";
 import Logo from "./Logo";
 import { InstagramIcon, SwiggyMark, ZomatoMark } from "./BrandIcons";
@@ -8,11 +9,11 @@ import { WhatsAppIcon } from "./WhatsApp";
 import { navLinks, site, whatsappLink, messages } from "@/data/site";
 
 const icons = {
-  "#home": Home,
-  "#menu": UtensilsCrossed,
-  "#subscription": CalendarCheck,
-  "#about": Info,
-  "#contact": Phone,
+  "/#home": Home,
+  "/menu": UtensilsCrossed,
+  "/#subscription": CalendarCheck,
+  "/#about": Info,
+  "/#contact": Phone,
 };
 
 const socials = [
@@ -99,7 +100,7 @@ export default function Sidebar({ open, active, onSelect, onClose }) {
                   open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"
                 }`}
               >
-                <a
+                <Link
                   href={l.href}
                   onClick={() => onSelect(l.href)}
                   aria-current={current ? "page" : undefined}
@@ -118,7 +119,7 @@ export default function Sidebar({ open, active, onSelect, onClose }) {
                   </span>
                   <span className="flex-1">{l.label}</span>
                   <ChevronRight className="h-5 w-5 opacity-60" aria-hidden="true" />
-                </a>
+                </Link>
               </li>
             );
           })}

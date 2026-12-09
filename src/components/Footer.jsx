@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Mail, Phone, MapPin, ArrowUpRight, ArrowUp, ChevronRight } from "lucide-react";
 import Logo from "./ui/Logo";
 import { InstagramIcon, SwiggyMark, ZomatoMark } from "./ui/BrandIcons";
@@ -57,13 +58,13 @@ export default function Footer() {
           <ul className="mt-5 space-y-2.5 text-sm">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="group inline-flex items-center gap-1.5 transition hover:text-white">
+                <Link href={l.href} className="group inline-flex items-center gap-1.5 transition hover:text-white">
                   <ChevronRight
                     className="h-4 w-4 text-brand-400 transition group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

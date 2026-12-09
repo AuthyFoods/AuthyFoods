@@ -10,7 +10,7 @@ export const metadata = {
   title: seo.title,
   description: seo.description,
   keywords: seo.keywords,
-  ...(site.url ? { metadataBase: new URL(site.url), alternates: { canonical: "/" } } : {}),
+  ...(site.url ? { metadataBase: new URL(site.url) } : {}),
   openGraph: {
     title: seo.title,
     description: seo.description,

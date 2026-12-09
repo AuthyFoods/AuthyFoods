@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import SmartImage from "./ui/SmartImage";
 import SectionTitle from "./ui/SectionTitle";
 import { images } from "@/data/images";
@@ -5,10 +7,10 @@ import { WhatsAppIcon } from "./ui/WhatsApp";
 import { whatsappLink, messages } from "@/data/site";
 
 const items = [
-  { name: "Exotic Fruits & Berries Oat Meal", image: images.popularOatMeal },
-  { name: "Smoothie", image: images.popularSmoothie },
-  { name: "Beans & Avocado Salad", image: images.popularSalad },
-  { name: "15 Mix Nuts & Seeds Bar", image: images.popularBar },
+  { name: "Mixberry Oatmeal", image: { src: "/images/menu/mixberry-oatmeal.webp", alt: "Mixberry oatmeal bowl", original: true } },
+  { name: "Mixberry Smoothie", image: { src: "/images/menu/mixberry-smoothie.webp", alt: "Mixberry smoothie", original: true } },
+  { name: "Avocado Salad", image: { src: "/images/menu/avocado-salad.webp", alt: "Avocado salad", original: true } },
+  { name: "Chocolate Coated Protein Bar", image: images.popularBar },
 ];
 
 export default function PopularOptions() {
@@ -26,7 +28,7 @@ export default function PopularOptions() {
             className="group relative flex w-[72%] shrink-0 snap-start flex-col overflow-clip sm:w-auto rounded-3xl border border-brand-100 bg-white shadow-card transition duration-300 hover:-translate-y-2 hover:shadow-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             <div className="relative m-2 aspect-square overflow-clip rounded-2xl bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#f2f8ea_55%,#e5f0d6_100%)] sm:m-3">
-              <div className={`scroll-spin absolute ${it.image.cutout ? "inset-3 sm:inset-5" : "inset-0"}`}>
+              <div className={`absolute ${it.image.cutout ? "scroll-spin inset-3 sm:inset-5" : "inset-0"}`}>
                 <SmartImage
                   image={it.image}
                   sizes="(max-width: 1024px) 50vw, 300px"
@@ -51,6 +53,18 @@ export default function PopularOptions() {
             </a>
           </article>
         ))}
+      </div>
+
+      <div data-reveal="up" className="mt-8 text-center sm:mt-10">
+        <Link
+          href="/menu"
+          className="shine group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-brand-700 to-brand-600 py-2 pl-7 pr-2 text-sm font-extrabold text-white shadow-soft transition hover:brightness-110"
+        >
+          View Full Menu
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-800 transition group-hover:translate-x-1">
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </span>
+        </Link>
       </div>
     </section>
   );

@@ -1,21 +1,25 @@
 import { site } from "./site";
+import { dailyMeals, gifting } from "./menu";
 
 // Search engine text. The location and product words here help local searches find the site.
 export const seo = {
   title: "Authy Foods | Healthy Sugar Free Food near Electronic City, Bangalore",
   description:
-    "Sugar free superfood meals in Pragathi Nagar near Electronic City, Bangalore: oat meals, smoothie bowls, salads, high protein laddus. Order online.",
+    "Sugar free superfood meals in Pragathi Nagar near Electronic City, Bangalore: oatmeals, smoothie bowls, salads, soups, nuts and seeds laddus. Order online.",
   keywords: [
     "Authy Foods",
     "healthy food in Pragathi Nagar",
     "healthy food in Bangalore",
     "sugar free food Bangalore",
     "sugar free laddu Bangalore",
-    "high protein laddu",
-    "nuts and seeds bar",
+    "nuts and seeds laddu",
+    "protein bar Bangalore",
     "smoothie bowl Bangalore",
     "salad delivery Bangalore",
-    "detox juice Bangalore",
+    "avocado toast Bangalore",
+    "chia pudding Bangalore",
+    "berry oatmeal",
+    "juice shots and hot soups",
     "healthy meal subscription Bangalore",
     "healthy sweet gifting Bangalore",
     "Basapura Main Road",
@@ -23,19 +27,10 @@ export const seo = {
   ],
 };
 
+// one menu section per group on the menu page, plus the gifting items
 const menu = {
-  "Daily Meals": [
-    "Exotic fruits and berries oat meal",
-    "Smoothie",
-    "Smoothie bowls",
-    "Beans and avocado salad",
-    "ABC juice and detox juice",
-  ],
-  "Healthy Sweet Gifting": [
-    "Sugar free high protein laddu",
-    "High protein 15 mix nuts and seeds bar",
-    "Dark chocolate coated nuts and seeds bar",
-  ],
+  ...Object.fromEntries(dailyMeals.groups.map((g) => [g.title, g.sections.flatMap((sec) => sec.items)])),
+  [gifting.title]: gifting.items.map((it) => it.name),
 };
 
 // Structured data (schema.org): tells search engines who the business is and where it is.

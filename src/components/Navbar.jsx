@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, ShoppingBag } from "lucide-react";
 import Logo from "./ui/Logo";
 import Sidebar from "./ui/Sidebar";
@@ -8,10 +10,12 @@ import { navLinks, whatsappLink, messages } from "@/data/site";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#home");
+  const pathname = usePathname();
+  const [picked, setPicked] = useState(null);
+  const active = picked ?? (pathname === "/menu" ? "/menu" : "/#home");
   const close = useCallback(() => setOpen(false), []);
   const select = useCallback((href) => {
-    setActive(href);
+    setPicked(href);
     setOpen(false);
   }, []);
 
@@ -24,9 +28,9 @@ export default function Navbar() {
         <ul className="hidden items-center gap-1 rounded-full lg:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <a
+              <Link
                 href={l.href}
-                onClick={() => setActive(l.href)}
+                onClick={() => setPicked(l.href)}
                 className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors xl:px-4 ${
                   active === l.href
                     ? "bg-brand-700 text-white shadow-sm"
@@ -34,7 +38,7 @@ export default function Navbar() {
                 }`}
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

@@ -37,11 +37,11 @@ export const fullAddress = `${street}, ${area}, ${city}`;
 export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name}, ${fullAddress}`)}`;
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Our Menu", href: "#menu" },
-  { label: "Subscription", href: "#subscription" },
-  { label: "About Us", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "Our Menu", href: "/menu" },
+  { label: "Subscription", href: "/#subscription" },
+  { label: "About Us", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 // There is no backend: orders and enquiries open a WhatsApp chat with the message already typed.

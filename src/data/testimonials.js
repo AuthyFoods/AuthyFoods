@@ -9,7 +9,7 @@ export const testimonials = [
   { name: "Rahul Verma", rating: 5, quote: "A customer's words about the subscription plan will appear here." },
   { name: "Imran Sheikh", rating: 5, quote: "A customer's words about the smoothies and smoothie bowls will appear here." },
   { name: "Sneha Gupta", rating: 5, quote: "A customer's words about the nuts and seeds bar will appear here." },
-  { name: "Zoya Qureshi", rating: 5, quote: "A customer's words about the beans and avocado salad will appear here." },
+  { name: "Zoya Qureshi", rating: 5, quote: "A customer's words about the avocado salad will appear here." },
   { name: "Ankit Mishra", rating: 5, quote: "A customer's words about healthy sweet gifting will appear here." },
-  { name: "Arman Ansari", rating: 5, quote: "A customer's words about the ABC and detox juices will appear here." },
+  { name: "Arman Ansari", rating: 5, quote: "A customer's words about the juice shots will appear here." },
 ];

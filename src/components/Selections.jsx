@@ -1,21 +1,17 @@
-import { CircleCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CircleCheck } from "lucide-react";
 import { WhatsAppIcon } from "./ui/WhatsApp";
 import { whatsappLink, messages } from "@/data/site";
 import SmartImage from "./ui/SmartImage";
 import SectionTitle from "./ui/SectionTitle";
 import { images } from "@/data/images";
+import { dailyMeals, gifting } from "@/data/menu";
 
 const cards = [
   {
     title: "Daily Meals",
     text: "Nutrient-rich, fresh and energizing meals for your everyday wellness.",
-    items: [
-      "Exotic fruits & berries oat meal",
-      "Smoothie",
-      "Smoothie bowls",
-      "Beans & avocado salads",
-      "ABC juices and detox juice",
-    ],
+    items: dailyMeals.groups.map((g) => g.title),
     image: images.dailyMeals,
     bg: "bg-gradient-to-br from-brand-50 to-brand-100/70",
     border: "border-brand-200/70",
@@ -23,11 +19,7 @@ const cards = [
   {
     title: "Healthy Sweet Gifting",
     text: "Perfect for guilt-free, healthy and premium gifting.",
-    items: [
-      "Sugar free high protein laddu",
-      "High protein 15 mix nuts and seeds bar",
-      "Dark chocolate coated nuts and seeds bar chocolate",
-    ],
+    items: gifting.items.map((it) => it.name),
     image: images.gifting,
     bg: "bg-gradient-to-br from-peach to-[#f8e6cf]",
     border: "border-[#f0dcc2]",
@@ -82,6 +74,18 @@ export default function Selections() {
             </a>
           </article>
         ))}
+      </div>
+
+      <div data-reveal="up" className="mt-10 text-center">
+        <Link
+          href="/menu"
+          className="shine group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-brand-700 to-brand-600 py-2 pl-7 pr-2 text-sm font-extrabold text-white shadow-soft transition hover:brightness-110"
+        >
+          View Full Menu
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-800 transition group-hover:translate-x-1">
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </span>
+        </Link>
       </div>
     </section>
   );

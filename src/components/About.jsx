@@ -15,14 +15,28 @@ export default function About() {
         <div
           data-reveal="left"
           className={`relative mx-auto aspect-[1100/691] w-full max-w-[700px] ${
-            images.about.cutout ? "" : "overflow-hidden rounded-[2rem] shadow-soft"
+            images.aboutBowlGreen.cutout ? "" : "overflow-hidden rounded-[2rem] shadow-soft"
           }`}
         >
           <div className="scroll-spin absolute inset-0">
             <div className="animate-float absolute inset-0">
-              <SmartImage image={images.about} sizes="(max-width: 768px) 100vw, 700px" />
+              <SmartImage image={images.aboutBowlGreen} sizes="(max-width: 768px) 100vw, 700px" />
             </div>
           </div>
+          {/* real photos tucked around the bowl */}
+          <div aria-hidden="true" className="animate-float absolute -bottom-6 right-[1%] aspect-[480/530] w-[27%] rotate-[6deg] sm:-bottom-8" style={{ animationDelay: "1s" }}>
+            <SmartImage image={images.aboutBowl} sizes="190px" />
+          </div>
+          {[
+            { image: images.aboutHands, pos: "-bottom-3 left-[2%] sm:-bottom-5", delay: "1s" },
+            { image: images.aboutSuperfoods, pos: "-top-3 left-[1%] sm:-top-5", delay: "2.5s" },
+          ].map(({ image, pos, delay }) => (
+            <div key={image.src} aria-hidden="true" className={`animate-float absolute ${pos} w-[24%]`} style={{ animationDelay: delay }}>
+              <div className="relative aspect-square overflow-hidden rounded-full border-4 border-white shadow-soft">
+                <SmartImage image={image} sizes="170px" />
+              </div>
+            </div>
+          ))}
         </div>
 
         <div data-reveal="right" className="text-center md:text-left">
@@ -35,8 +49,8 @@ export default function About() {
             your everyday lifestyle.
           </p>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
-            Based in Pragathi Nagar, Bangalore, we make oat meals, smoothie bowls, salads, detox juices and sugar free
-            high protein laddus. Order on WhatsApp, Swiggy or Zomato.
+            Based in Pragathi Nagar, Bangalore, we make oatmeals, chia puddings, smoothie bowls, salads, soups and nuts
+            and seeds laddus. Order on WhatsApp, Swiggy or Zomato.
           </p>
           <ul className="mt-8 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-4 md:justify-start">
             {badges.map(({ icon: Icon, label }, i) => (

@@ -14,7 +14,9 @@ import { WhatsAppFloat } from "@/components/ui/WhatsApp";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import TiltCards from "@/components/ui/TiltCards";
 import Marquee from "@/components/ui/Marquee";
-import FlyingBowl from "@/components/ui/FlyingBowl";
+import { site } from "@/data/site";
+
+export const metadata = site.url ? { alternates: { canonical: "/" } } : {};
 
 export default function Home() {
   return (
@@ -22,7 +24,6 @@ export default function Home() {
       <Navbar />
       <ScrollReveal />
       <TiltCards />
-      <FlyingBowl />
       <div
         aria-hidden="true"
         className="scroll-progress fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-gradient-to-r from-brand-400 to-brand-800"

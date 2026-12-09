@@ -3,7 +3,7 @@ import { WhatsAppIcon } from "./ui/WhatsApp";
 import { whatsappLink, messages } from "@/data/site";
 import SmartImage from "./ui/SmartImage";
 import ParallaxSection from "./ui/ParallaxSection";
-import { LeafSprig, SingleLeaf } from "./ui/Decor";
+import { LeafSprig } from "./ui/Decor";
 import { images } from "@/data/images";
 
 // Little "sparkle" strokes next to the round images (as in the design)
@@ -91,8 +91,12 @@ export default function Hero() {
 
         {/* phones only: leaves and sparks around the buttons */}
         <div className="pointer-events-none md:hidden" aria-hidden="true">
-          <SingleLeaf className="absolute left-3 top-[34%] h-8 w-8 -rotate-45 text-brand-500" />
-          <SingleLeaf className="absolute right-3 top-[36%] h-9 w-9 rotate-12 text-brand-500" />
+          <div className="animate-float absolute left-2 top-[33%] aspect-[602/640] w-12 -rotate-12">
+            <SmartImage image={images.menuMint} sizes="60px" />
+          </div>
+          <div className="animate-float absolute right-3 top-[35%] aspect-[448/480] w-11 rotate-6" style={{ animationDelay: "1.5s" }}>
+            <SmartImage image={images.menuBlueberries} sizes="60px" />
+          </div>
           <Sparks className="absolute left-6 top-[43%] h-8 w-8 rotate-12" />
           <Sparks className="absolute right-6 top-[47%] h-8 w-8 -scale-x-100" />
         </div>
@@ -105,7 +109,11 @@ export default function Hero() {
             </div>
           </div>
           <Sparks className="parallax [--depth:14px] absolute -bottom-8 left-0 h-10 w-10 rotate-12" />
-          <SingleLeaf className="parallax [--depth:46px] absolute -left-8 -top-6 h-10 w-10 -rotate-45 text-brand-500" />
+          <div className="parallax [--depth:46px] absolute -left-12 -top-10 w-20 -rotate-12 xl:-left-14 xl:w-24">
+            <div className="animate-float aspect-[602/640]" style={{ animationDelay: "0.8s" }}>
+              <SmartImage image={images.menuMint} sizes="100px" />
+            </div>
+          </div>
         </div>
 
         {/* right round image */}
@@ -116,8 +124,16 @@ export default function Hero() {
             </div>
           </div>
           <Sparks className="parallax [--depth:14px] absolute -right-2 -top-8 h-10 w-10 -scale-x-100" />
-          <SingleLeaf className="parallax [--depth:46px] absolute -bottom-10 -right-4 h-11 w-11 rotate-12 text-brand-500" />
-          <SingleLeaf className="parallax [--depth:46px] absolute -bottom-12 right-6 h-8 w-8 -rotate-45 text-brand-400" />
+          <div className="parallax [--depth:46px] absolute -bottom-12 -right-6 w-20 rotate-[8deg] xl:w-24">
+            <div className="animate-float aspect-[480/464]" style={{ animationDelay: "2s" }}>
+              <SmartImage image={images.menuStrawberry} sizes="100px" />
+            </div>
+          </div>
+          <div className="parallax [--depth:46px] absolute -bottom-14 left-2 w-14 xl:w-16">
+            <div className="animate-float aspect-[448/480]" style={{ animationDelay: "3s" }}>
+              <SmartImage image={images.menuBlueberries} sizes="70px" />
+            </div>
+          </div>
         </div>
 
         {/* centre bowl sitting on the curved band; on desktop it takes the height that is left */}

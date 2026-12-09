@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import logo from "../../../public/images/logo.png";
 import logoLight from "../../../public/images/logo-light.png";
 
@@ -6,7 +7,7 @@ import logoLight from "../../../public/images/logo-light.png";
 export default function Logo({ light = false, size = "md" }) {
   const big = size === "lg";
   return (
-    <a href="#home" className="flex shrink-0 items-center" aria-label="Authy Foods home">
+    <Link href="/#home" className="flex shrink-0 items-center" aria-label="Authy Foods home">
       <Image
         src={light ? logoLight : logo}
         alt="Authy Foods – Zero Sugar, Pure Superfoods"
@@ -14,6 +15,6 @@ export default function Logo({ light = false, size = "md" }) {
         loading={light ? "lazy" : "eager"}
         className={big ? "h-auto w-full max-w-[300px]" : "h-11 w-auto sm:h-14 xl:h-16"}
       />
-    </a>
+    </Link>
   );
 }
